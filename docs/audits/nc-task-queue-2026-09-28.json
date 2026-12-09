@@ -31,9 +31,9 @@
   "total": 170,
   "outstanding": 170,
   "by_status": {
-   "open": 24,
-   "closed": 118,
-   "parked": 14,
+   "open": 17,
+   "closed": 124,
+   "parked": 15,
    "blocked": 14
   },
   "by_owner_role": {
@@ -42,8 +42,8 @@
    "owner-machine": 12,
    "owner-decision": 50
   },
-  "counts_recomputed_on": "2026-11-28",
-  "closed_by_annotation": 118
+  "counts_recomputed_on": "2026-12-09",
+  "closed_by_annotation": 124
  },
  "blocking_decisions": [
   {
@@ -401,12 +401,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "11869",
+     "lines": "11907",
      "quote": "richer paid-tier evidence with an aggregate spend cap (needs a paid key)"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "12541",
+     "lines": "12579",
      "quote": "**richer paid-tier evidence** (needs a paid key)"
     }
    ]
@@ -518,12 +518,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13632",
+     "lines": "13670",
      "quote": "Free retirement planner — a public, no-account calculator."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13702",
+     "lines": "13740",
      "quote": "Both items are `P2` deliberately."
     }
    ],
@@ -548,12 +548,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13655",
+     "lines": "13693",
      "quote": "Professional referral board — finance-adjacent, NOT investment advisers."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13705-13707",
+     "lines": "13743-13745",
      "quote": "the referral board trips the same commercial trigger ... the feed gate first, or not the board."
     }
    ],
@@ -577,17 +577,17 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13698",
+     "lines": "13736",
      "quote": "Owner action, blocking launch: review by a North Carolina attorney"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13684-13685",
+     "lines": "13722-13723",
      "quote": "The anti-rebating statutes (§§ 58-33-85, 58-63-15) still need a separate look — not done."
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "214-215",
+     "lines": "216-217",
      "quote": "A **North Carolina attorney** needs to\ncover: **RPC 7.4**"
     }
    ],
@@ -611,12 +611,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13669-13670",
+     "lines": "13707-13708",
      "quote": "The fee schedule must be defensible against real costs, and **that calculation has to be written down**"
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "224",
+     "lines": "226",
      "quote": "**The listing-fee cost justification is yours to produce, and it is a document, not a number.**"
     }
    ],
@@ -1033,24 +1033,24 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13899",
+     "lines": "13938",
      "quote": "**Turn `COMMERCIAL_MODE=true` on before anyone other than the owner loads the site**",
      "quote_was": "Turn `COMMERCIAL_MODE=true` on in production the same day anything earns money.",
      "requoted_on": "2026-11-26"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "11917-11918",
+     "lines": "11955-11956",
      "quote": "ads still make the site commercial. The `COMMERCIAL_MODE` `P0` above governs the day any of these slots carries a real ad."
     },
     {
      "file": "lib/ingest/store.ts",
-     "lines": "949",
+     "lines": "973",
      "quote": "if (commercialMode() && NON_COMMERCIAL.has(source)) return null;"
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "234",
+     "lines": "236",
      "quote": "**Set `COMMERCIAL_MODE=true` before anyone but you loads the site**",
      "quote_was": "**Affiliate\n  links trigger this too, not just ads.**",
      "requoted_on": "2026-11-26"
@@ -1092,12 +1092,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13907",
+     "lines": "13946",
      "quote": "Get a real legal review of the above before revenue flows"
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "209-210",
+     "lines": "211-212",
      "quote": "**That is not legal\nadvice**, and it is load-bearing"
     }
    ]
@@ -1105,7 +1105,7 @@
   {
    "id": "NC-024",
    "title": "Set a recurring source-licence review cadence and re-read each provider's actual terms",
-   "status": "open",
+   "status": "closed",
    "confidence": "high",
    "owner_role": "owner-decision",
    "category": "process",
@@ -1128,12 +1128,23 @@
      "lines": "13932",
      "quote": "Re-read the actual terms, not the notes."
     }
-   ]
+   ],
+   "closure": {
+    "status_was": "open",
+    "closed_on": "2026-12-09",
+    "basis": "owner-decision",
+    "verdict": "close",
+    "reason": "Decided by the owner on 2026-12-09: every source's terms are read again every six months, the first full review by 2027-05-25; check:commercial-mode lists each cleared source read over 180 days ago.",
+    "evidence": [
+     "docs/decisions/2026-11-25-source-licences.md",
+     "scripts/check-commercial-mode.ts"
+    ]
+   }
   },
   {
    "id": "NC-025",
    "title": "Re-check source licensing on triggers (new feed, going commercial, launch, provider notice, plan change)",
-   "status": "open",
+   "status": "closed",
    "confidence": "high",
    "owner_role": "owner-decision",
    "category": "process",
@@ -1150,7 +1161,17 @@
      "lines": "13920",
      "quote": "Re-check on every trigger, not just on the calendar"
     }
-   ]
+   ],
+   "closure": {
+    "status_was": "open",
+    "closed_on": "2026-12-09",
+    "basis": "owner-decision",
+    "verdict": "close",
+    "reason": "Decided with NC-024 on 2026-12-09: a re-read is due sooner when a source is added or its plan or key changes, when the site starts to earn or launches, and when a provider announces new terms, a deprecation or a price change, or writes to the owner. Recorded in the decisions file's \"Review rhythm\".",
+    "evidence": [
+     "docs/decisions/2026-11-25-source-licences.md"
+    ]
+   }
   },
   {
    "id": "NC-026",
@@ -1245,7 +1266,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13941-13942",
+     "lines": "13981-13982",
      "quote": "Nothing runs it automatically, so until something does, **the corpus only changes when it is run by hand**."
     },
     {
@@ -1281,7 +1302,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13947",
+     "lines": "13987",
      "quote": "Watch the first few runs."
     }
    ]
@@ -1305,7 +1326,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13970",
+     "lines": "14010",
      "quote": "Decide how far the request queue is worked per run. `--requests` defaults to 10"
     },
     {
@@ -1315,7 +1336,7 @@
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "297-298",
+     "lines": "299-300",
      "quote": "The\n  right number depends on real demand, which does not exist yet."
     }
    ]
@@ -1339,17 +1360,17 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13978",
+     "lines": "14018",
      "quote": "Every adapter returns real data for a fresh company AND a fresh topic (not silently `[]`)"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13998",
+     "lines": "14038",
      "quote": "Run from the production host, not a dev box"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13730",
+     "lines": "13768",
      "quote": "`npm run check:feeds` should still be run from the production host"
     },
     {
@@ -1387,7 +1408,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13982",
+     "lines": "14022",
      "quote": "Keys valid under production quotas (Newsdata 200/day, GNews 100/day, NYT/Guardian limits)"
     }
    ]
@@ -1410,14 +1431,14 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13984",
+     "lines": "14024",
      "quote": "Dedup sanity: the same story from two repositories collapses to one event.",
      "quote_was": "Dedup sanity: the same story from two repositories collapses to one event (URL dedup).",
      "requoted_on": "2026-11-26"
     },
     {
      "file": "lib/ingest/store.ts",
-     "lines": "1442",
+     "lines": "1466",
      "quote": "const key = dedupKey(ev.dedupBasis ?? ev.title);"
     }
    ],
@@ -1544,12 +1565,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14068",
+     "lines": "14108",
      "quote": "The aggregator relevance floor is inert."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14072",
+     "lines": "14112",
      "quote": "Decide it with the ⛔ gate, not before."
     },
     {
@@ -1752,12 +1773,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14416",
+     "lines": "14456",
      "quote": "Feed every real bad query into `check:prompt`."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14323",
+     "lines": "14363",
      "quote": "`parseSearchPrompt` is defined in `lib/prompt.ts` and called by nothing"
     },
     {
@@ -1857,7 +1878,7 @@
   {
    "id": "NC-044",
    "title": "Live-verify the bring-your-own NYT/Guardian browser feeds with real keys",
-   "status": "open",
+   "status": "closed",
    "confidence": "high",
    "owner_role": "owner-machine",
    "category": "data-verification",
@@ -1895,6 +1916,16 @@
     "noted_on": "2026-09-28",
     "note": "CORS checked 2026-09-28 without a real key: api.nytimes.com answers Access-Control-Allow-Origin: * even on a 401, so CORS is not what would block NYT. content.guardianapis.com's 401 carries no CORS header, so in a browser a wrong Guardian key surfaces as a network/CORS error. A real-key test for both is still owed.",
     "evidence": "live run 2026-09-28"
+   },
+   "closure": {
+    "status_was": "open",
+    "closed_on": "2026-12-09",
+    "basis": "superseded",
+    "verdict": "close",
+    "reason": "Moot: the visitor-key NYT and Guardian feeds it was to test were removed on 2026-12-09 (NC-136), their terms tying a key to its holder's own site.",
+    "evidence": [
+     "docs/decisions/2026-11-25-source-licences.md"
+    ]
    }
   },
   {
@@ -2159,7 +2190,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14546",
+     "lines": "14586",
      "quote": "Revisit if hand-maintenance stops scaling in Phase 1."
     }
    ],
@@ -2254,7 +2285,7 @@
   {
    "id": "NC-053",
    "title": "Run the Etherscan-keyed on-chain adapters (USDC, DAI, PYUSD, USDT) live with a real ETHERSCAN_API_KEY",
-   "status": "open",
+   "status": "parked",
    "confidence": "high",
    "owner_role": "owner-machine",
    "category": "data-verification",
@@ -2265,21 +2296,21 @@
     "OWNER-ACTIONS §1"
    ],
    "summary": "BTC halvings and ETH milestones were exercised live via check:feeds on 2026-08-12 (ETH dates fell back to published dates because eth.blockscout.com returned 403), but no key-gated stablecoin/USDT supply feed has ever made a live request. check:feeds reports USDT only, not USDC/DAI/PYUSD.",
-   "next_action": "Owner: on the production host with ETHERSCAN_API_KEY set, run `npm run ingest -- --onchain all` and `npm run check:feeds`; confirm non-zero supply moves per token and that ETH milestone dates come from Blockscout. Remote-dev can add USDC/DAI/PYUSD rows to scripts/check-feeds.ts first.",
+   "next_action": "Parked 2026-12-09: the two Etherscan-keyed feeds were turned off by the owner's call of 2026-11-25 (its free plan is personal and research use only), so there is nothing to run live. Unpark only if a paid Etherscan plan, or another licensed source of supply moves, is chosen.",
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14550-14551",
+     "lines": "14590-14591",
      "quote": "live explorer calls are unverified"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14574-14575",
+     "lines": "14614-14615",
      "quote": "The only Phase 0 adapter needing a key"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14194-14195",
+     "lines": "14234-14235",
      "quote": "`verify.ts` still cannot run because those specific hosts are blocked (`eth.blockscout.com` → 403)"
     },
     {
@@ -2289,7 +2320,7 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14193-14194",
+     "lines": "14233-14234",
      "quote": "`usdt.ts` and `feeds/browser.ts` are still unverified but because they need **keys**"
     },
     {
@@ -2304,15 +2335,23 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13724-13725",
+     "lines": "13762-13763",
      "quote": "**Snapshot ✓** (40\nproposals)"
     }
    ],
-   "progress": {
-    "noted_on": "2026-09-28",
-    "note": "2026-09-28: eth.blockscout.com now answers from the cloud session, so ETH milestone dates can come from the chain. A key alone will not make the stablecoin feeds work until NC-054 is fixed — the V1 endpoint is dead.",
-    "evidence": "live run 2026-09-28"
-   }
+   "progress": [
+    {
+     "noted_on": "2026-09-28",
+     "note": "2026-09-28: eth.blockscout.com now answers from the cloud session, so ETH milestone dates can come from the chain. A key alone will not make the stablecoin feeds work until NC-054 is fixed — the V1 endpoint is dead.",
+     "evidence": "live run 2026-09-28"
+    },
+    {
+     "noted_on": "2026-12-09",
+     "note": "Batch 194: parked. The feeds it would test are off by the owner's call of 2026-11-25 (batch 186, WITHHELD_ONCHAIN_FEEDS); the keyless ETH dates it also mentions come from Blockscout, whose endpoints answered on 2026-12-09.",
+     "evidence": "docs/decisions/2026-11-25-source-licences.md"
+    }
+   ],
+   "parked_on": "2026-12-09"
   },
   {
    "id": "NC-054",
@@ -2636,17 +2675,17 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14722",
+     "lines": "14762",
      "quote": "Tally / on-chain governance for executed proposals (parameter changes)."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14672",
+     "lines": "14712",
      "quote": "Compound and Maker are left off deliberately"
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "701",
+     "lines": "703",
      "quote": "On-chain `P2` work (Tally governance, DefiLlama TVL, paginated backfill)"
     }
    ],
@@ -2698,7 +2737,7 @@
   {
    "id": "NC-063",
    "title": "On-chain licensing gate: confirm terms of each source; DefiLlama/Snapshot fall outside 'raw chain + explorers'",
-   "status": "open",
+   "status": "closed",
    "confidence": "medium",
    "owner_role": "owner-decision",
    "category": "terms-review",
@@ -2727,7 +2766,18 @@
      "lines": "14830",
      "quote": "Dune / Nansen / Alchemy paid | genesis, decoded | $$ | paid — later only"
     }
-   ]
+   ],
+   "closure": {
+    "status_was": "open",
+    "closed_on": "2026-12-09",
+    "basis": "owner-decision",
+    "verdict": "close",
+    "reason": "Read 2026-12-09 from the owner's machine: mempool.space's terms (10 July 2024), Blockstream's (Version 1.0) and Blockscout's (6 December 2024) restrict nothing this site does; Snapshot publishes no terms and its docs invite the use, kept cleared by the owner's call (\"Keep it cleared\"). DefiLlama and Etherscan's free plan were settled on 2026-11-25.",
+    "evidence": [
+     "docs/decisions/2026-11-25-source-licences.md",
+     "lib/ingest/store.ts"
+    ]
+   }
   },
   {
    "id": "NC-064",
@@ -2784,7 +2834,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14836",
+     "lines": "14876",
      "quote": "NFT collection launch/mint milestones as timeline events."
     }
    ],
@@ -2807,7 +2857,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14837",
+     "lines": "14877",
      "quote": "Whale / large-transfer events (needs strong relevance filtering to avoid noise)."
     }
    ],
@@ -2830,7 +2880,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14838",
+     "lines": "14878",
      "quote": "Staking milestones (ETH beacon deposits, validator counts)."
     }
    ],
@@ -2853,7 +2903,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14839",
+     "lines": "14879",
      "quote": "Multi-chain expansion (L2s, Solana) once the EVM adapter pattern is proven."
     }
    ],
@@ -3173,12 +3223,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15036",
+     "lines": "15076",
      "quote": "Thresholds are unverified against live data."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14068",
+     "lines": "14108",
      "quote": "The aggregator relevance floor is inert."
     }
    ]
@@ -3274,12 +3324,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15200",
+     "lines": "15240",
      "quote": "Sequence: cluster → then summarize."
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "702",
+     "lines": "704",
      "quote": "**I'd hold off**"
     }
    ],
@@ -3365,7 +3415,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15272",
+     "lines": "15312",
      "quote": "⚠ Nothing here is a coding problem. Not buildable until (1) is decided."
     }
    ],
@@ -3398,17 +3448,17 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15284-15285",
+     "lines": "15324-15325",
      "quote": "**Do the feed\n      gate first, or not the links.**"
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "299",
+     "lines": "301",
      "quote": "**Affiliate links** — whether at all"
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "299",
+     "lines": "301",
      "quote": "**Affiliate links** — whether at all, and if so the neutrality rule and per-link disclosure."
     },
     {
@@ -3441,12 +3491,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15288-15289",
+     "lines": "15328-15329",
      "quote": "the ingest/ranking layers must not be able to read\n      affiliate state"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15298",
+     "lines": "15338",
      "quote": "Never paywall-launder."
     }
    ]
@@ -3469,7 +3519,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15291-15292",
+     "lines": "15331-15332",
      "quote": "a \"How we make money\" page covering ads + affiliates\n      together"
     }
    ]
@@ -3491,7 +3541,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15293",
+     "lines": "15333",
      "quote": "only where an outbound link genuinely helps the reader"
     }
    ]
@@ -3513,7 +3563,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15301",
+     "lines": "15341",
      "quote": "Doubly blocked, and the second block is the hard one."
     }
    ]
@@ -3535,7 +3585,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15444-15445",
+     "lines": "15484-15485",
      "quote": "check ranking quality across subject types, the 0.35 relevance cut-off, batch size,\n      and behaviour when a model returns junk"
     }
    ],
@@ -3576,12 +3626,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15446",
+     "lines": "15486",
      "quote": "Blocked by the ⛔ pre-release feed gate above"
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "238",
+     "lines": "240",
      "quote": "**Beta launch** is blocked on §1 and §3 above, and on nothing else."
     }
    ],
@@ -3766,12 +3816,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15535-15536",
+     "lines": "15575-15576",
      "quote": "Cheapest before launch, expensive\n      after."
     },
     {
      "file": "docs/OWNER-ACTIONS.md",
-     "lines": "233",
+     "lines": "235",
      "quote": "**Buy the domain.** The name is settled."
     },
     {
@@ -3798,7 +3848,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15532-15533",
+     "lines": "15572-15573",
      "quote": "including that \"News Charts\"\n      itself is clear**, which was never checked"
     }
    ]
@@ -3862,7 +3912,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15504",
+     "lines": "15544",
      "quote": "renaming running infrastructure is owner work, not a code change"
     }
    ],
@@ -4802,7 +4852,7 @@
     },
     {
      "file": "app/layout.tsx",
-     "lines": "99",
+     "lines": "101",
      "quote": "News Charts is a research tool, not investment advice."
     }
    ],
@@ -4854,7 +4904,7 @@
   {
    "id": "NC-126",
    "title": "Terms reading of News Charts' own feed list (publisher terms, as Finance Now did 2026-09-14/20)",
-   "status": "open",
+   "status": "closed",
    "confidence": "high",
    "owner_role": "owner-decision",
    "category": "terms-review",
@@ -4877,7 +4927,18 @@
      "lines": "26-239",
      "quote": "commercialOk: true,"
     }
-   ]
+   ],
+   "closure": {
+    "status_was": "open",
+    "closed_on": "2026-12-09",
+    "basis": "owner-decision",
+    "verdict": "close",
+    "reason": "The feed list's terms reading is complete: 2026-11-25 (Yahoo, GDELT, Wikimedia, the Library of Congress, DefiLlama, Etherscan), 2026-11-26 (Currents) and 2026-12-09 (the NYT, the Guardian, the Internet Archive, Snapshot, mempool.space, Blockstream, Blockscout). The Internet Archive's \"scholarship and research purposes only\" is kept on by the owner's call (\"Keep it on\") and goes to the lawyer as question 7 (NC-023); Currents waits on its written answer.",
+    "evidence": [
+     "docs/decisions/2026-11-25-source-licences.md",
+     "lib/ingest/store.ts"
+    ]
+   }
   },
   {
    "id": "NC-127",
@@ -4901,7 +4962,7 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13659-13660",
+     "lines": "13697-13698",
      "quote": "Investment advisers are\n        deliberately out of scope"
     }
    ]
@@ -4982,14 +5043,14 @@
     },
     {
      "file": "scripts/ingest.ts",
-     "lines": "1304",
+     "lines": "1305",
      "quote": "let daily = await fetchDailyPrices(company.ticker, complete ? \"10y\" : \"full\");",
      "quote_was": "const { points, actions } = await getDailyPrices(company.ticker);",
      "requoted_on": "2026-11-26"
     },
     {
      "file": "scripts/ingest.ts",
-     "lines": "1517",
+     "lines": "1518",
      "quote": "await fetchDailyPrices(asset.yahooSymbol",
      "quote_was": "const { points } = await getDailyPrices(asset.yahooSymbol);",
      "requoted_on": "2026-11-26"
@@ -5001,14 +5062,14 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13836",
+     "lines": "13874",
      "quote": "**Yahoo Finance chart** — the prices behind every chart.",
      "quote_was": "**Yahoo Finance RSS** — gray zone (headline+link+date with click-through).",
      "requoted_on": "2026-11-26"
     },
     {
      "file": "app/layout.tsx",
-     "lines": "99",
+     "lines": "101",
      "quote": "Price data from Yahoo Finance,"
     },
     {
@@ -5236,7 +5297,7 @@
   {
    "id": "NC-136",
    "title": "Confirm the visitor-key NYT/Guardian path is itself allowed, and describe BYOK without implying it gets around licences",
-   "status": "open",
+   "status": "closed",
    "confidence": "medium",
    "owner_role": "owner-decision",
    "category": "terms-review",
@@ -5260,7 +5321,19 @@
      "lines": "§4",
      "quote": "Never market BYOK as licence-dodging"
     }
-   ]
+   ],
+   "closure": {
+    "status_was": "open",
+    "closed_on": "2026-12-09",
+    "basis": "owner-decision",
+    "verdict": "close",
+    "reason": "Both terms pages were read on 2026-12-09 from the owner's machine. The NYT allows one key per application and no commercial purpose; the Guardian registers a key to the holder's own website and bars mining its content for patterns. A visitor's key inside this site is within neither. The owner's call: \"Remove it (Recommended)\". The feature is removed (batch 194) and a key a browser saved is deleted on the next page load, so nothing describes BYOK any more.",
+    "evidence": [
+     "docs/decisions/2026-11-25-source-licences.md",
+     "app/layout.tsx",
+     "scripts/check-commercial-mode.ts"
+    ]
+   }
   },
   {
    "id": "NC-137",
@@ -9054,6 +9127,15 @@
      "docs/MASTER-CHECKLIST.md:991",
      "docs/proposals/2026-11-28-news-archive-and-web-search.md",
      "docs/decisions/2026-11-28-product-choices.md"
+    ]
+   },
+   {
+    "on": "2026-12-09",
+    "what": "Batch 194: the terms pages the build container could not open were read from the owner's machine (the NYT, the Guardian, the Internet Archive, Snapshot, mempool.space, Blockstream, Blockscout), and the owner's calls of that day filed: the visitor-key NYT and Guardian feature removed (NC-136, NC-044 closed), the Internet Archive kept on with a question for the lawyer, Snapshot kept cleared (NC-063, NC-126 closed), and a review every six months with its triggers (NC-024, NC-025 closed). NC-053 parked: the Etherscan feeds it would test are off.",
+    "basis_key": "terms pages fetched from the owner's machine or read in the owner's Chrome, 2026-12-09; check:commercial-mode, check:legal, check:abuse",
+    "evidence": [
+     "docs/MASTER-CHECKLIST.md:991",
+     "docs/decisions/2026-11-25-source-licences.md"
     ]
    }
   ]

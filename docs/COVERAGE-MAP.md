@@ -24,7 +24,7 @@ because it will be trusted.
 | Era | Source | Reach | Kind of thing |
 | --- | --- | --- | --- |
 | **1770 – 1963** | Chronicling America (Library of Congress) | ~1770 | Digitised US newspaper pages |
-| **1851 – now** | NYT Article Search | 1851 | Articles — only with a visitor's own key, in their browser; never stored |
+| **1851 – now** | NYT Article Search | 1851 | Not read: off the ingest path by licence, and the visitor-key path removed in batch 194 (its terms tie a key to its holder's own site) |
 | **any** | Wikipedia prose | as far as the article goes | History sentences |
 | **any** | Wikipedia citations | as far as the references go | Dated external articles |
 | **any** | Internet Archive | 1780 for companies (a bound on impossibility); topics effectively none | Catalogued items: reports, catalogues, film — relevance-ranked |
@@ -67,7 +67,7 @@ because it will be trusted.
 | **2000 – 2012** | FDA device recalls before the reports | 2000-04-11, the first a mapped firm began | Class I and II device recalls the map's firms began before the reports, from openFDA's device recall file and each recall's FDA recall-database page (`lib/fdaDeviceRecalls.ts`, batch 144): from first prices, 1,981 rows on 19 pages, all before 2017, 73 Class I (Stryker 262, GE 243, Philips 234, Abbott 216, Medtronic 202, Johnson & Johnson 175), and 345 on 18 companies whose first price is not read; an acquisition's past is never the buyer's (Guidant's 2005 recalls are on no page) |
 | **2012 – now** | FDA enforcement reports | mid-2012, the first weekly report | Class I and II drug, device and food recalls for the 73 companies `lib/fdaRecalls.ts` maps (Medtronic, Philips, Johnson & Johnson, Stryker, Danaher, BD, Medline, Abbott, Pfizer, Novartis, Teva, GSK, PepsiCo, General Mills and others) — tens to hundreds per company |
 | **2012 – now** | CFPB enforcement actions | 2012-07-17, the Bureau's first action | The Bureau's orders and suits whose respondents are the company or a unit it owned — Capital One Bank, American Express Centurion Bank, the mortgage insurers, Toyota's and Honda's lenders, Mastercard International, Conduent's units (`lib/cfpb.ts`, batches 89 and 90): against every company in the index, 95 company days on 52 companies from the 386 actions, 38 before 2017 (Bank of America, Wells Fargo and Citigroup 6, JPMorgan 5, U.S. Bancorp 4); 92 of them on 49 companies reach a page, every company a case names getting it (batch 93) |
-| **1999 – now** | The Guardian Open Platform | 1999 | Articles — only with a visitor's own key, in their browser; never stored |
+| **1999 – now** | The Guardian Open Platform | 1999 | Not read: off the ingest path by licence, and the visitor-key path removed in batch 194 (its terms tie a key to its holder's own site) |
 | **2015 – now** | Federal Register | 2015 (our query floor) | Sector rules; documents whose title names a company |
 | **2017 – now** | GDELT | 2017 (our query floor) | Recent news, and since batch 57 a company's older news: each month back to 2017, or to its first price, is asked once by relevance and keeps the headlines that name it (`lib/ingest/newsBackfill.ts`), except for a company named by one everyday word ("Target"), held back until measured. On every GDELT headline that word counts only with its capital: "IMF urges retaining 5 % inflation target" is hidden from Target's page (batch 59). GDELT refuses a quoted phrase under five characters, and until 2026-10-22 107 of the 1,500 largest companies got none. Now 59 of them are asked bare ("ETSY"), keeping only headlines that name them, and 48 with their legal form ("VISA Inc") |
 | **—** | Newsdata, GNews, Marketaux, EODHD, Finnhub | not ingested | Free tiers are non-commercial; adapters exist for diagnostics only |
@@ -199,7 +199,7 @@ windows — update both together.
 | Federal Reserve, BLS | No published cap | One page each a day; the FOMC history (~27 year pages, 1 s apart) is read once. bls.gov refuses requests without a contact `User-Agent` |
 | Yahoo Finance (RSS and chart) | Undocumented | Unofficial — the licence question is the risk, not the quota |
 | Internet Archive, Snapshot, DefiLlama | No published cap | Keyless; asked on 12–24 h windows |
-| NYT · Guardian (visitor keys) | 500/day and 5/min · 5,000/day | Counted against the visitor's own key, in their browser |
+| NYT · Guardian | 500/day and 5/min · 5,000/day | Not read on any public page: the visitor-key path was removed in batch 194, as both terms tie a key to its holder's own site |
 | Newsdata · GNews · Currents · Marketaux · EODHD · Finnhub | 200 · 100 · 250 · 100 · ~20 per day · 60/min | Not ingested (licences); listed so the cost of wiring one is visible. Currents' 250 a day is one request a company a day, counted across companies (`dailyBudgetLeft`) |
 
 ## How to check a specific subject

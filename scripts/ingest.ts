@@ -100,8 +100,9 @@ const BACKOFF_MINUTES = 10;
  *
  * The non-commercial keyed aggregators (NYT, Guardian, Newsdata, GNews, Currents, Marketaux,
  * EODHD, Finnhub) and, since batch 189, Yahoo's headline feed are deliberately absent. Ingesting
- * is republishing, and their terms bar it; `assertCommercialOk` refuses them outright. Their home is the visitor's own key in
- * `lib/feeds/browser.ts`, which renders under the visitor's licence and never persists.
+ * is republishing, and their terms bar it; `assertCommercialOk` refuses them outright. (NYT and the
+ * Guardian were read under the visitor's own key until batch 194, when their terms showed a key
+ * belongs to its holder's own site.)
  */
 export const TOPIC_SOURCES = [
   "wikipedia",

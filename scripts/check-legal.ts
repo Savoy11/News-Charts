@@ -12,7 +12,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { DistinctLimiter, FixedWindowLimiter, SWEEP_EVERY_MS, TERMS_WINDOW_MS } from "../lib/rateLimit";
 import { join } from "node:path";
-import { BROWSER_STORAGE, LEGAL_DRAFT } from "../lib/legal";
+import { BROWSER_STORAGE, LEGAL_DRAFT, RETIRED_STORAGE } from "../lib/legal";
 import { ADS_OFF_FLAG } from "../lib/adGate";
 
 let pass = 0;
@@ -42,7 +42,12 @@ for (const { p, s } of code) {
   for (const m of s.matchAll(/news-charts:([a-z-]+):/g)) written.set(`news-charts:${m[1]}:`, p);
 }
 written.set(ADS_OFF_FLAG, "lib/adGate.ts");
+// a retired key is named only to be deleted: never written, never listed (batch 194)
+for (const k of RETIRED_STORAGE) written.delete(k);
+const writesRetired = code.filter(({ s }) => RETIRED_STORAGE.some((k) => new RegExp(`setItem\\(\\s*\\\\?["'\`]${k}`).test(s)));
+check("a retired key is never written again", writesRetired.length === 0, writesRetired.map((c) => c.p).join(", "));
 const listed = new Set(BROWSER_STORAGE.map((b) => b.prefix));
+check("  …nor listed as kept", RETIRED_STORAGE.every((k) => !listed.has(k)));
 const unlisted = [...written.keys()].filter((k) => !listed.has(k));
 check("nothing stored that the page leaves out", unlisted.length === 0, unlisted.map((k) => `${k} (${written.get(k)})`).join(", "));
 const stale = [...listed].filter((k) => !written.has(k));

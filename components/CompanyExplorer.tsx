@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { applyFocus, focusFromParam } from "@/lib/focus";
 import FocusBar from "./FocusBar";
 import BestMatches from "./BestMatches";
-import { useVisitorFeeds } from "@/lib/useVisitorFeeds";
 import { usePathname } from "next/navigation";
 import PriceTimeline from "./PriceTimeline";
 import HorizontalTimeline from "./HorizontalTimeline";
@@ -129,9 +128,6 @@ export default function CompanyExplorer({ prices, events, macro = NO_EVENTS, sit
   }, [pathname]);
 
   const [ranking, setRanking] = useState<AiRanking | null>(null);
-  // Articles the visitor's own keys add. Merged here rather than server-side because they were
-  // fetched under the visitor's licence and must never reach shared storage.
-  const mine = useVisitorFeeds(subject, events);
   // The keyless half of a focused search: narrow this subject's own events to the ones that also
   // concern the influence the visitor asked about. That intersection is what "how did X affect Y"
   // is actually asking for — Y's story, limited to the part X is in.
@@ -152,8 +148,8 @@ export default function CompanyExplorer({ prices, events, macro = NO_EVENTS, sit
   const focusResult = useMemo(
     // the economy rows count toward the focus only while they are shown, so "5 of 60 events"
     // does not quietly include several hundred Fed and CPI dates behind a chip that is off
-    () => applyFocus([...events, ...mine, ...(shown.has("macro") ? macro : [])], showAll ? null : focusHint),
-    [events, mine, macro, shown, focusHint, showAll]
+    () => applyFocus([...events, ...(shown.has("macro") ? macro : [])], showAll ? null : focusHint),
+    [events, macro, shown, focusHint, showAll]
   );
   const filtered = useMemo(
     () => [...focusResult.events.filter((e) => shown.has(e.type)), ...notes],

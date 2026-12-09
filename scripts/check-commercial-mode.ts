@@ -23,7 +23,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SOURCES } from "../lib/ingest/store";
 import { NON_COMMERCIAL_SOURCE_IDS, withheldByLicence } from "../lib/licenceGate";
-import { VISITOR_KEYS_ATTR, VISITOR_KEYS_PAUSED, VISITOR_KEYS_TERMS_READ, visitorKeysPaused } from "../lib/visitorKeysGate";
 
 type Adapter = (query: string) => Promise<TimelineEvent[]>;
 
@@ -117,20 +116,39 @@ function termsReading(): void {
     withheldByLicence([18], on) && withheldByLicence(["18", 7], on) && !withheldByLicence([18, 3], on) && !withheldByLicence([4], on) && !withheldByLicence([], on) && !withheldByLicence(null, on));
   check("  …and off a public build nothing is withheld", !withheldByLicence([18], {}) && !withheldByLicence([18], { COMMERCIAL_MODE: "false" }));
   check("  …the page's hot read applies it", /if \(withheldByLicence\(r\.attestation_sources\)\) return \[\];/.test(read("lib/store/read.ts")));
-  check("the visitor's own NYT and Guardian keys are paused on a public build until their terms are read (NC-136), and stay on the owner's own",
-    VISITOR_KEYS_TERMS_READ === false && visitorKeysPaused(on) && !visitorKeysPaused({}) && !visitorKeysPaused({ COMMERCIAL_MODE: "false" }));
   const layout = read("app/layout.tsx");
-  check("  …the layout marks the page, a paused page reads no stored key, and the settings panel shows no form",
-    /visitorKeysPaused\(\) \? \{ \[VISITOR_KEYS_ATTR\]: VISITOR_KEYS_PAUSED \}/.test(layout) && VISITOR_KEYS_ATTR === "data-visitor-keys" && VISITOR_KEYS_PAUSED === "paused" &&
-      /typeof window === "undefined" \|\| visitorKeysPausedHere\(\)\) return \{\};/.test(read("lib/feedKeys.ts")) && /\{!visitorKeysPausedHere\(\) && \(/.test(read("components/SettingsMenu.tsx")));
   const blockers = SOURCES.filter((s) => s.launchBlocker);
   const gate = /## ⛔ Pre-release gate[\s\S]*?\n## /.exec(read("docs/MASTER-CHECKLIST.md"))?.[0] ?? "";
   check("a source kept only while the site is private is named in the pre-release gate, unticked: Yahoo's chart, alone since batch 189",
     blockers.map((s) => s.key).sort().join(",") === "yahoo_prices" && blockers.every((s) => new RegExp(`- \\[ \\] \\*\\*${s.name}\\*\\*`).test(gate)),
     blockers.map((s) => s.name).join(", "));
   check("GDELT's terms ask for a citation and a link: the footer gives both", /href="https:\/\/www\.gdeltproject\.org\/"[\s\S]{0,200}the GDELT Project/.test(layout));
-  const dated = SOURCES.filter((s) => ["wikipedia", "loc_chronam", "gdelt", "yahoo_prices", "onchain", "defillama"].includes(s.key));
-  check("each source whose terms were read that day says so", dated.length === 6 && dated.every((s) => s.reviewedOn === "2026-11-25"), dated.map((s) => `${s.key} ${s.reviewedOn}`).join(", "));
+  const dated = SOURCES.filter((s) => ["wikipedia", "loc_chronam", "gdelt", "yahoo_prices", "defillama"].includes(s.key));
+  check("each source whose terms were read that day says so", dated.length === 5 && dated.every((s) => s.reviewedOn === "2026-11-25"), dated.map((s) => `${s.key} ${s.reviewedOn}`).join(", "));
+}
+
+/**
+ * Batch 194: the pages the build container could not open, read from the owner's machine on
+ * 2026-12-09, and the owner's calls of that day (docs/decisions/2026-11-25-source-licences.md).
+ */
+function termsReadingDecember(): void {
+  const read = (p: string) => readFileSync(join(__dirname, "..", p), "utf8");
+  const exists = (p: string) => { try { readFileSync(join(__dirname, "..", p)); return true; } catch { return false; } };
+  console.log("\nThe terms reading of 2026-12-09");
+  const byKey = new Map<string, (typeof SOURCES)[number]>(SOURCES.map((s) => [s.key, s]));
+  const read1209 = ["nyt", "guardian", "onchain", "internet_archive", "snapshot"];
+  check("each source read that day says so", read1209.every((k) => byKey.get(k)?.reviewedOn === "2026-12-09"),
+    read1209.map((k) => `${k} ${byKey.get(k)?.reviewedOn}`).join(", "));
+  check("  …the NYT and the Guardian stay non-commercial; the explorers, the Internet Archive and Snapshot stay cleared (the owner's calls)",
+    byKey.get("nyt")?.commercialOk === false && byKey.get("guardian")?.commercialOk === false &&
+      ["onchain", "internet_archive", "snapshot"].every((k) => byKey.get(k)?.commercialOk === true));
+  // "Remove it": both terms tie a key to the key holder's own site, so no visitor key is read anywhere
+  const gone = ["lib/feedKeys.ts", "lib/feeds/browser.ts", "lib/useVisitorFeeds.ts", "lib/visitorKeysGate.ts", "components/FeedKeysForm.tsx"];
+  check("the visitor's own NYT and Guardian key feature is removed (NC-136)", gone.every((p) => !exists(p)), gone.filter(exists).join(", "));
+  check("  …and the terms page no longer offers it", !/New York Times or Guardian key/.test(read("app/legal/terms/page.tsx")));
+  const decisions = read("docs/decisions/2026-11-25-source-licences.md");
+  check("the review rhythm is recorded: every six months, and on each trigger (NC-024, NC-025)",
+    /## Review rhythm \(decided 2026-12-09\)/.test(decisions) && /every six months/.test(decisions));
 }
 
 /** Batch 189: the owner's calls of 2026-11-26 on the prices-and-news proposal. */
@@ -167,6 +185,7 @@ function ownersCalls(): void {
 async function main(): Promise<void> {
   reviewDates();
   termsReading();
+  termsReadingDecember();
   ownersCalls();
   mockFetch();
   try {

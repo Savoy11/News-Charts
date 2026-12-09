@@ -72,13 +72,13 @@ const OTHER_INGEST_PATHS: Partial<Record<SourceKey, string>> = {
  * Sources with no ingest call site *by decision*, with the decision.
  *
  * These are the eight keyed aggregators whose terms bar commercial use. Ingesting is
- * republishing, so `assertCommercialOk` refuses them outright — they are not "not wired yet",
- * they are wired somewhere else: `lib/feeds/browser.ts` fetches NYT and the Guardian under the
- * visitor's own key, in the visitor's browser, and never persists a row.
+ * republishing, so `assertCommercialOk` refuses them outright — they are not "not wired yet".
+ * NYT and the Guardian were read in the visitor's browser under the visitor's own key until batch
+ * 194, when their terms (read 2026-12-09) showed a key belongs to its holder's own site.
  */
 const NOT_INGESTED_BY_LICENCE: Partial<Record<SourceKey, string>> = {
-  nyt: "non-commercial terms; visitor-key path in lib/feeds/browser.ts",
-  guardian: "non-commercial terms; visitor-key path in lib/feeds/browser.ts",
+  nyt: "non-commercial terms; a key is its holder's own application's (visitor-key path removed in batch 194)",
+  guardian: "non-commercial terms; a key is its holder's own website's (visitor-key path removed in batch 194)",
   newsdata: "non-commercial free tier; no visitor-key path yet",
   gnews: "non-commercial free tier; no visitor-key path yet",
   // batch 189: its pricing page allows commercial use, its terms bar building a database of its data

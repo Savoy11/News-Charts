@@ -188,7 +188,7 @@ console.log("\nBaseline hardening from the security review (NC-090)");
   // NC-164, the owner's call (2026-10-19): a browser holding a visitor's key loads no ads.
   const fake = (entries: Record<string, string>) => ({ getItem: (k: string) => entries[k] ?? null });
   check("an AI key means no ads", !mayLoadAds(fake({ [KEY_STORAGE.ai]: JSON.stringify({ provider: "openai", model: "m", apiKey: "sk-1" }) }), fake({})));
-  check("  …as does a newspaper key", !mayLoadAds(fake({ [KEY_STORAGE.feeds]: JSON.stringify({ nyt: "k" }) }), fake({})));
+  check("  …as does a newspaper key left from before batch 194", !mayLoadAds(fake({ [KEY_STORAGE.feeds]: JSON.stringify({ nyt: "k" }) }), fake({})));
   check("  …and a stored entry that will not parse", holdsVisitorKeys(fake({ [KEY_STORAGE.feeds]: "{not json" })));
   check("  …but a local model with no key does not", mayLoadAds(fake({ [KEY_STORAGE.ai]: JSON.stringify({ provider: "compatible", model: "llama", apiKey: "" }) }), fake({})));
   check("no keys, no flag: ads may load", mayLoadAds(fake({}), fake({})));
@@ -201,8 +201,15 @@ console.log("\nBaseline hardening from the security review (NC-090)");
   const injectors = ["app/layout.tsx", "components/AdSlot.tsx", "components/SettingsMenu.tsx"].filter((f) => /createElement\(["']script/.test(read(f)));
   check("  …and is the only script injector beside the layout", injectors.length === 0, injectors.join(", "));
   const settings = read("components/SettingsMenu.tsx");
-  check("both key forms are replaced where an ad is already running",
-    /<AdFreeKeyEntry>\s*<AiSettingsForm/.test(settings) && /<AdFreeKeyEntry>\s*<FeedKeysForm/.test(settings));
+  check("the key form is replaced where an ad is already running",
+    /<AdFreeKeyEntry>\s*<AiSettingsForm/.test(settings));
+  // batch 194: the visitor's NYT and Guardian keys are gone, and a key stored before is deleted by the
+  // layout's first script, which runs while the page parses, before any ad loader
+  const layout = read("app/layout.tsx");
+  check("no newspaper key form is left, and the layout deletes a stored one before any ad can load",
+    !/FeedKeysForm|News feed keys/.test(settings) &&
+      /localStorage\.removeItem\(\\?"news-charts:feed-keys:v1\\?"\)/.test(layout) &&
+      layout.indexOf("news-charts:feed-keys:v1\")}catch") < layout.indexOf("<AdScript"));
   check("a search is capped before the database sees it", /const query = q\.replace\(\/\\s\+\/g, " "\)\.trim\(\)\.slice\(0, MAX_QUERY\);/.test(read("lib/resolveSearch.ts")));
 }
 

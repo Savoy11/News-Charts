@@ -513,8 +513,11 @@ deliberately outside the chain because they need more than the code: `check:live
   site does state are still read and quoted. The terms reading of 2026-11-25
   (`docs/decisions/2026-11-25-source-licences.md`, batch 186) took DefiLlama's incident list and the
   Etherscan-keyed supply feeds off the ingest path (`WITHHELD_ONCHAIN_FEEDS`), withholds a stored row of a
-  non-commercial source from a public page (`lib/licenceGate.ts`), and pauses the visitor's own NYT and
-  Guardian keys on a public build until their terms are read (`lib/visitorKeysGate.ts`). Yahoo's terms
+  non-commercial source from a public page (`lib/licenceGate.ts`). The reading of 2026-12-09, from the
+  owner's machine (batch 194), removed the visitor's own NYT and Guardian keys, whose terms tie a key to
+  its holder's own site (a saved one is deleted by the layout's first script, `RETIRED_STORAGE`), kept the
+  Internet Archive on and Snapshot cleared by the owner's calls, and set the review rhythm: every source's
+  terms read again every six months, and on the triggers that file lists. Yahoo's terms
   clear neither of its feeds: the headline feed is off the ingest path (`commercialOk: false`, the owner's
   call of 2026-11-26, batch 189; dividends and splits are the chart's, db/063), and its chart prices carry a
   `launchBlocker` in `SOURCES` and an open line in the pre-release gate until Tiingo replaces them, so

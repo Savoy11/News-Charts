@@ -2553,13 +2553,13 @@ reviewed — and `docs/COVERAGE-MAP.md` says how far back each one reaches.
 | Wikidata | Other names for listed companies ("Google" → Alphabet, "Facebook" → Meta, "P&G", and a company's own initials: "IBM", "AIG", "BMS", which claim its news too unless they mean something else first, as Philip Morris's "PMI"). Search uses them all; news queries, headline scoring and the company Federal Register feed use only a company's own names and a predecessor's (`newsNamesFor`), as written ("U.S. Bancorp") | CC0. Committed as `data/company-aliases.json` by `npm run sync:aliases` (run after the ticker index); rules in `lib/companyAliases.ts`. Also P856 website domains (`lib/wikidata.ts`) |
 | mempool.space, Blockstream, Blockscout | Bitcoin halvings, Ethereum milestones | Keyless explorers |
 | Etherscan (V2) | Stablecoin and USDT supply moves — **off since batch 186** | Its free plan is personal and research use only; the adapter stays for a commercial plan |
-| Snapshot | Protocol governance votes | Keyless GraphQL; its terms were unreadable on 2026-11-25 |
+| Snapshot | Protocol governance votes | Keyless GraphQL; it publishes no terms (looked for 2026-12-09), kept cleared by the owner's call |
 | DefiLlama | Protocol exploits — **off since batch 186** | Its terms are personal and non-commercial; no republishing without written consent |
 
 The eight keyed news aggregators (NYT, Guardian, Newsdata, GNews, Currents, Marketaux, EODHD,
 Finnhub) have adapters but are not ingested: their free tiers bar commercial use, or, for Currents,
-its terms are not settled (above). NYT and the Guardian are available to a visitor who brings their
-own key, in their browser, never stored.
+its terms are not settled (above). NYT and the Guardian were readable with a visitor's own key until
+batch 194; both terms tie a key to its holder's own site (read 2026-12-09), so that path is removed.
 
 Topic pages are **Wikipedia for the historical spine, GDELT for recent news**. There is no
 general-purpose historical event source beyond Wikipedia in the free tier — GDELT only reaches

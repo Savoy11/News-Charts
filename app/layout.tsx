@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import SettingsMenu from "@/components/SettingsMenu";
-import { VISITOR_KEYS_ATTR, VISITOR_KEYS_PAUSED, visitorKeysPaused } from "@/lib/visitorKeysGate";
 import { CURRENTS_CLEARED, CURRENTS_CREDIT } from "@/lib/licenceGate";
 import AdScript from "@/components/AdScript";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -37,10 +36,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      {/* the visitor's own NYT and Guardian keys are paused on a public build until their terms are read (lib/visitorKeysGate.ts) */}
       <body
         className={`${geistSans.variable} min-h-screen bg-slate-950 font-sans text-slate-200 antialiased`}
-        {...(visitorKeysPaused() ? { [VISITOR_KEYS_ATTR]: VISITOR_KEYS_PAUSED } : {})}
       >
         {/* One-time migration of localStorage from the "chronolens:" namespace back to
             "news-charts:". Inline so it runs while the HTML parses — before hydration, and
@@ -54,11 +51,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             shim leaves untouched. Follows, prefs, notes, AI settings and feed keys all live
             under it — getting this wrong silently empties them, which is why the prefix
             lengths are written out rather than trusted to a search-and-replace ("chronolens:"
-            is 11 characters, "news-charts:" is 12). */}
+            is 11 characters, "news-charts:" is 12).
+
+            Then it deletes "news-charts:feed-keys:v1", the NYT and Guardian keys a visitor could
+            save until batch 194. Both publishers' terms tie a key to the key holder's own site
+            (read 2026-12-09), so the feature was removed and a stored key is never read again; it
+            goes here, before any ad script can load, rather than staying in the browser. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{for(var k of Object.keys(localStorage)){if(k.slice(0,11)==="chronolens:"){var n="news-charts:"+k.slice(11);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}',
+              'try{for(var k of Object.keys(localStorage)){if(k.slice(0,11)==="chronolens:"){var n="news-charts:"+k.slice(11);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}localStorage.removeItem("news-charts:feed-keys:v1")}catch(e){}',
           }}
         />
         <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-sm">

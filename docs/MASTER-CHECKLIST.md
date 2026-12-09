@@ -988,6 +988,18 @@ checks.
 - [x] The footer's source line now says the Federal Register supplies federal rules and notices,
       not only sector rules (batch 14 made company pages carry them).
 
+## NC ledger — batch 195: LF line endings on every checkout (2026-12-09)
+
+The owner's call ("Yes"), on batch 194's finding.
+
+- [x] **`.gitattributes`: `* text=auto eol=lf`**, with the committed binary kinds (`.gz`, `.zip`, `.xlsx`, fonts, images,
+      PDFs) marked binary. Every file was already stored with LF (`git add --renormalize .` changed none); only a
+      Windows checkout under Git for Windows' `core.autocrlf=true` wrote CRLF, and 15 checks that match source text
+      with `\n` failed on it: check:wiring 11, check:sec-forms 2, check:currents 1, check:commercial-mode 1.
+- [x] **Checked on the owner's machine:** the working tree checked out again under the new attributes holds no CRLF
+      file, and the full `npm run check` passes there with no other change.
+- **No ledger item:** the finding was this session's, filed in batch 194's entry.
+
 ## NC ledger — batch 194: the unread terms read, the visitor-key feature removed, a review every six months (2026-12-09)
 
 The first session run on the owner's own machine. The terms pages the build container could not open on 2026-11-25 were

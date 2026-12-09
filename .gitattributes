@@ -1,0 +1,15 @@
+# Every text file is checked out with LF line endings, on Windows too (batch 195).
+# Several check scripts match source text with "\n"; a Windows checkout under Git for Windows'
+# default core.autocrlf=true converted files to CRLF and failed 15 of those checks on unchanged code.
+* text=auto eol=lf
+
+# Never converted, whatever their contents look like.
+*.gz binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.xlsx binary
+*.pdf binary

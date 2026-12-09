@@ -401,12 +401,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "11907",
+     "lines": "11919",
      "quote": "richer paid-tier evidence with an aggregate spend cap (needs a paid key)"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "12579",
+     "lines": "12591",
      "quote": "**richer paid-tier evidence** (needs a paid key)"
     }
    ]
@@ -518,12 +518,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13670",
+     "lines": "13682",
      "quote": "Free retirement planner — a public, no-account calculator."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13740",
+     "lines": "13752",
      "quote": "Both items are `P2` deliberately."
     }
    ],
@@ -548,12 +548,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13693",
+     "lines": "13705",
      "quote": "Professional referral board — finance-adjacent, NOT investment advisers."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13743-13745",
+     "lines": "13755-13757",
      "quote": "the referral board trips the same commercial trigger ... the feed gate first, or not the board."
     }
    ],
@@ -577,12 +577,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13736",
+     "lines": "13748",
      "quote": "Owner action, blocking launch: review by a North Carolina attorney"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13722-13723",
+     "lines": "13734-13735",
      "quote": "The anti-rebating statutes (§§ 58-33-85, 58-63-15) still need a separate look — not done."
     },
     {
@@ -611,7 +611,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13707-13708",
+     "lines": "13719-13720",
      "quote": "The fee schedule must be defensible against real costs, and **that calculation has to be written down**"
     },
     {
@@ -1033,14 +1033,14 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13938",
+     "lines": "13950",
      "quote": "**Turn `COMMERCIAL_MODE=true` on before anyone other than the owner loads the site**",
      "quote_was": "Turn `COMMERCIAL_MODE=true` on in production the same day anything earns money.",
      "requoted_on": "2026-11-26"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "11955-11956",
+     "lines": "11967-11968",
      "quote": "ads still make the site commercial. The `COMMERCIAL_MODE` `P0` above governs the day any of these slots carries a real ad."
     },
     {
@@ -1092,7 +1092,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13946",
+     "lines": "13958",
      "quote": "Get a real legal review of the above before revenue flows"
     },
     {
@@ -1266,7 +1266,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13981-13982",
+     "lines": "13993-13994",
      "quote": "Nothing runs it automatically, so until something does, **the corpus only changes when it is run by hand**."
     },
     {
@@ -1302,7 +1302,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13987",
+     "lines": "13999",
      "quote": "Watch the first few runs."
     }
    ]
@@ -1326,7 +1326,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14010",
+     "lines": "14022",
      "quote": "Decide how far the request queue is worked per run. `--requests` defaults to 10"
     },
     {
@@ -1360,17 +1360,17 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14018",
+     "lines": "14030",
      "quote": "Every adapter returns real data for a fresh company AND a fresh topic (not silently `[]`)"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14038",
+     "lines": "14050",
      "quote": "Run from the production host, not a dev box"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13768",
+     "lines": "13780",
      "quote": "`npm run check:feeds` should still be run from the production host"
     },
     {
@@ -1408,7 +1408,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14022",
+     "lines": "14034",
      "quote": "Keys valid under production quotas (Newsdata 200/day, GNews 100/day, NYT/Guardian limits)"
     }
    ]
@@ -1431,7 +1431,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14024",
+     "lines": "14036",
      "quote": "Dedup sanity: the same story from two repositories collapses to one event.",
      "quote_was": "Dedup sanity: the same story from two repositories collapses to one event (URL dedup).",
      "requoted_on": "2026-11-26"
@@ -1565,12 +1565,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14108",
+     "lines": "14120",
      "quote": "The aggregator relevance floor is inert."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14112",
+     "lines": "14124",
      "quote": "Decide it with the ⛔ gate, not before."
     },
     {
@@ -1773,12 +1773,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14456",
+     "lines": "14468",
      "quote": "Feed every real bad query into `check:prompt`."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14363",
+     "lines": "14375",
      "quote": "`parseSearchPrompt` is defined in `lib/prompt.ts` and called by nothing"
     },
     {
@@ -2190,7 +2190,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14586",
+     "lines": "14598",
      "quote": "Revisit if hand-maintenance stops scaling in Phase 1."
     }
    ],
@@ -2300,17 +2300,17 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14590-14591",
+     "lines": "14602-14603",
      "quote": "live explorer calls are unverified"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14614-14615",
+     "lines": "14626-14627",
      "quote": "The only Phase 0 adapter needing a key"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14234-14235",
+     "lines": "14246-14247",
      "quote": "`verify.ts` still cannot run because those specific hosts are blocked (`eth.blockscout.com` → 403)"
     },
     {
@@ -2320,7 +2320,7 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14233-14234",
+     "lines": "14245-14246",
      "quote": "`usdt.ts` and `feeds/browser.ts` are still unverified but because they need **keys**"
     },
     {
@@ -2335,7 +2335,7 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13762-13763",
+     "lines": "13774-13775",
      "quote": "**Snapshot ✓** (40\nproposals)"
     }
    ],
@@ -2675,12 +2675,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14762",
+     "lines": "14774",
      "quote": "Tally / on-chain governance for executed proposals (parameter changes)."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14712",
+     "lines": "14724",
      "quote": "Compound and Maker are left off deliberately"
     },
     {
@@ -2834,7 +2834,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14876",
+     "lines": "14888",
      "quote": "NFT collection launch/mint milestones as timeline events."
     }
    ],
@@ -2857,7 +2857,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14877",
+     "lines": "14889",
      "quote": "Whale / large-transfer events (needs strong relevance filtering to avoid noise)."
     }
    ],
@@ -2880,7 +2880,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14878",
+     "lines": "14890",
      "quote": "Staking milestones (ETH beacon deposits, validator counts)."
     }
    ],
@@ -2903,7 +2903,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14879",
+     "lines": "14891",
      "quote": "Multi-chain expansion (L2s, Solana) once the EVM adapter pattern is proven."
     }
    ],
@@ -3223,12 +3223,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15076",
+     "lines": "15088",
      "quote": "Thresholds are unverified against live data."
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "14108",
+     "lines": "14120",
      "quote": "The aggregator relevance floor is inert."
     }
    ]
@@ -3324,7 +3324,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15240",
+     "lines": "15252",
      "quote": "Sequence: cluster → then summarize."
     },
     {
@@ -3415,7 +3415,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15312",
+     "lines": "15324",
      "quote": "⚠ Nothing here is a coding problem. Not buildable until (1) is decided."
     }
    ],
@@ -3448,7 +3448,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15324-15325",
+     "lines": "15336-15337",
      "quote": "**Do the feed\n      gate first, or not the links.**"
     },
     {
@@ -3491,12 +3491,12 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15328-15329",
+     "lines": "15340-15341",
      "quote": "the ingest/ranking layers must not be able to read\n      affiliate state"
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15338",
+     "lines": "15350",
      "quote": "Never paywall-launder."
     }
    ]
@@ -3519,7 +3519,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15331-15332",
+     "lines": "15343-15344",
      "quote": "a \"How we make money\" page covering ads + affiliates\n      together"
     }
    ]
@@ -3541,7 +3541,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15333",
+     "lines": "15345",
      "quote": "only where an outbound link genuinely helps the reader"
     }
    ]
@@ -3563,7 +3563,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15341",
+     "lines": "15353",
      "quote": "Doubly blocked, and the second block is the hard one."
     }
    ]
@@ -3585,7 +3585,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15484-15485",
+     "lines": "15496-15497",
      "quote": "check ranking quality across subject types, the 0.35 relevance cut-off, batch size,\n      and behaviour when a model returns junk"
     }
    ],
@@ -3626,7 +3626,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15486",
+     "lines": "15498",
      "quote": "Blocked by the ⛔ pre-release feed gate above"
     },
     {
@@ -3816,7 +3816,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15575-15576",
+     "lines": "15587-15588",
      "quote": "Cheapest before launch, expensive\n      after."
     },
     {
@@ -3848,7 +3848,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15572-15573",
+     "lines": "15584-15585",
      "quote": "including that \"News Charts\"\n      itself is clear**, which was never checked"
     }
    ]
@@ -3912,7 +3912,7 @@
    "sources": [
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "15544",
+     "lines": "15556",
      "quote": "renaming running infrastructure is owner work, not a code change"
     }
    ],
@@ -4962,7 +4962,7 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13697-13698",
+     "lines": "13709-13710",
      "quote": "Investment advisers are\n        deliberately out of scope"
     }
    ]
@@ -5062,7 +5062,7 @@
     },
     {
      "file": "docs/MASTER-CHECKLIST.md",
-     "lines": "13874",
+     "lines": "13886",
      "quote": "**Yahoo Finance chart** — the prices behind every chart.",
      "quote_was": "**Yahoo Finance RSS** — gray zone (headline+link+date with click-through).",
      "requoted_on": "2026-11-26"

@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { applyFocus, focusFromParam } from "@/lib/focus";
 import FocusBar from "./FocusBar";
 import BestMatches from "./BestMatches";
-import { useVisitorFeeds } from "@/lib/useVisitorFeeds";
 import { usePathname } from "next/navigation";
 import HorizontalTimeline from "./HorizontalTimeline";
 import EventList, { dateAnchorId } from "./EventList";
@@ -164,16 +163,13 @@ export default function TopicExplorer({
   }, [pathname]);
 
   const [ranking, setRanking] = useState<AiRanking | null>(null);
-  // Articles the visitor's own keys add. Merged here rather than server-side because they were
-  // fetched under the visitor's licence and must never reach shared storage.
-  const mine = useVisitorFeeds(subject, capped);
   // The keyless half of a focused search: narrow this subject's own events to the ones that also
   // concern the influence the visitor asked about. That intersection is what "how did X affect Y"
   // is actually asking for — Y's story, limited to the part X is in.
   const [showAll, setShowAll] = useState(false);
   const focusResult = useMemo(
-    () => applyFocus([...capped, ...mine], showAll ? null : focusHint),
-    [capped, mine, focusHint, showAll]
+    () => applyFocus(capped, showAll ? null : focusHint),
+    [capped, focusHint, showAll]
   );
   const filtered = useMemo(
     () => [...focusResult.events.filter((e) => active.has(e.type)), ...notes],

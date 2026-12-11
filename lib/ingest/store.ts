@@ -122,21 +122,33 @@ export const SOURCES: {
     id: 7,
     key: "nyt",
     name: "NYT Article Search",
-    license: "NYT API terms — non-commercial",
+    license: "NYT API terms — non-commercial; one key per application",
     attribution: "The New York Times",
+    // Read 2026-12-09 in a browser (developer.nytimes.com/terms, which the build container could not
+    // open): no use "for any commercial purpose"; "You may only create a single API key per
+    // application or service and such API key must accompany all web services requests coming from
+    // that application"; no sharing "access codes thereto" or deriving income from the APIs without
+    // written permission. A visitor's key inside this site is neither theirs nor allowed, so the
+    // visitor-key feature was removed (batch 194, NC-136, the owner's call "Remove it").
     commercialOk: false,
-    reviewedOn: "2026-07-28",
-    notes: "archive to 1851; free key (NYT_API_KEY). Re-license before the ad-supported path uses it",
+    reviewedOn: "2026-12-09",
+    notes: "archive to 1851; free key (NYT_API_KEY), for the owner's own machine only. Re-license before the ad-supported path uses it",
   },
   {
     id: 8,
     key: "guardian",
     name: "The Guardian Open Platform",
-    license: "Guardian Open Platform terms — free tier is non-commercial",
+    license: "Guardian Open Platform terms — a key per registered website; end users' personal, non-commercial use; no data mining",
     attribution: "Guardian News & Media",
+    // Read 2026-12-09 (theguardian.com/open-platform/terms-and-conditions, fetched from the owner's
+    // machine): a key is issued for each of "Your Websites", "You may not use the OP Content in
+    // conjunction with any website to which an API key has not been registered", content is held 24
+    // hours at most, end users' use is "personal and non-commercial", and no use "for any text and
+    // data aggregation, analysis or mining purposes (including to generate any patterns, trends or
+    // correlations)". The visitor-key feature was removed (batch 194, NC-136).
     commercialOk: false,
-    reviewedOn: "2026-07-28",
-    notes: "archive to 1999; free key (GUARDIAN_API_KEY). Re-license before the ad-supported path uses it",
+    reviewedOn: "2026-12-09",
+    notes: "archive to 1999; free key (GUARDIAN_API_KEY), for the owner's own machine only. Its terms bar the pattern-finding this site does, whatever the tier",
   },
   {
     id: 9,
@@ -225,10 +237,17 @@ export const SOURCES: {
     // 2026-11-25: Etherscan's API terms (last updated 1 October 2026) license its free plan "for
     // Personal & Research use only" and count advertising as commercial use, so the two feeds that
     // need its key (stablecoin and Tether supply moves) are off the ingest path by the owner's call
-    // of that day (`fetchOnchainFor`). mempool.space, Blockstream and Blockscout published no API
-    // terms that could be read that day: unread, not cleared (NC-063).
+    // of that day (`fetchOnchainFor`). The three keyless explorers were read 2026-12-09 from the
+    // owner's machine (NC-063): mempool.space's Terms of Service ("Updated: July 10, 2024", read from
+    // its source repository, as the page renders only in a browser) hold warranty and liability
+    // clauses and no licence or reuse clause; Blockstream's Terms of Use (Version 1.0) are its site's
+    // and say nothing of the Esplora API or of reuse; Blockscout's Terms & Conditions ("Last
+    // Updated: December 6, 2024") grant a licence "to access and use the Products for their intended
+    // purposes" and bar disrupting them or cloning a product, not commercial use. None bars this use.
+    // Blockscout's docs say its per-instance API "WILL BE DEPRECATED JULY 1" in favour of its
+    // multichain API (5 requests a second free); eth.blockscout.com still answered on 2026-12-09.
     commercialOk: true,
-    reviewedOn: "2026-11-25",
+    reviewedOn: "2026-12-09",
     notes: "keyless BTC/ETH milestones only; the Etherscan-keyed token supply feeds are off (its free plan is personal and research use). No aggregator data — raw chain + public explorers only",
   },
   {
@@ -239,10 +258,13 @@ export const SOURCES: {
     attribution: "Internet Archive (archive.org, Wayback Machine)",
     // What is used here is the *index*: an item's title, date and identifier, plus a link to
     // archive.org. Individual items carry their own rights and are never copied or served from
-    // here, so the ad-supported path is clear on the metadata alone. Republishing item *content*
-    // would be a different question and this adapter does not do it.
+    // here. Republishing item *content* would be a different question and this adapter does not do it.
+    // Read 2026-12-09 in a browser (archive.org/about/terms, "31 Dec 2014"): "Access to the Archive's
+    // Collections is provided at no cost to you and is granted for scholarship and research purposes
+    // only." The owner's call that day: "Keep it on", reading an item's title, date and link as
+    // outside that clause; the question is the lawyer's (NC-023, question 7 in docs/decisions/).
     commercialOk: true,
-    reviewedOn: "2026-07-28",
+    reviewedOn: "2026-12-09",
     notes: "keyless. advancedsearch for dated items, Wayback CDX for site captures. Metadata quality is uneven — bare years are common and stay year-precision",
   },
   {
@@ -252,9 +274,12 @@ export const SOURCES: {
     license: "public governance records; open API, no key",
     attribution: "Snapshot Labs (snapshot.org)",
     // What is read is the record of a public vote — who proposed what and how the tally landed.
-    // Governance results are facts about a protocol, not anyone's copyrighted work.
+    // Governance results are facts about a protocol, not anyone's copyrighted work. Looked for
+    // 2026-12-09 in a browser: Snapshot publishes no terms (none linked from snapshot.box, none in
+    // docs.snapshot.box), and its docs invite other apps to query the hub's GraphQL API, 100
+    // requests a minute without a key. The owner's call that day: "Keep it cleared" (NC-063).
     commercialOk: true,
-    reviewedOn: "2026-07-29",
+    reviewedOn: "2026-12-09",
     notes: "keyless GraphQL. Off-chain signed votes, NOT transactions — filed as 'governance', never 'onchain'",
   },
   {
@@ -914,8 +939,7 @@ const NON_COMMERCIAL: ReadonlySet<SourceKey> = new Set(
  * rule statically instead of waiting for a runtime refusal — see `scripts/check-wiring.ts`.
  *
  * A non-commercial source is not merely gated by `COMMERCIAL_MODE` on the ingest path: ingesting
- * is republishing, so it is barred outright. Where such a feed still has a home it is the
- * visitor's own key in `lib/feeds/browser.ts`, which never touches this database.
+ * is republishing, so it is barred outright.
  */
 export const INGESTABLE_SOURCES: ReadonlySet<SourceKey> = new Set(
   SOURCES.filter((s) => s.commercialOk).map((s) => s.key)

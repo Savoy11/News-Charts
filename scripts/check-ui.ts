@@ -686,75 +686,23 @@ async function searchResilience(page: Page): Promise<void> {
 }
 
 /**
- * Bring-your-own feed keys.
- *
- * The licensing argument is that the visitor's key makes the visitor the licensee, which only
- * holds if the key never reaches us. That is an absence, and an absence is exactly what a future
- * refactor breaks by accident — so this watches every request the page makes and fails if the
- * key appears in one bound for our own origin, the same way the annotations check does.
+ * The visitor's own NYT and Guardian keys, removed in batch 194: both publishers' terms tie a key to
+ * the key holder's own site (read 2026-12-09). A key a browser saved before then is deleted by the
+ * layout's first script, so this plants one, reloads, and looks for it, and the settings dialog must
+ * offer no newspaper key.
  */
 async function feedKeys(page: Page): Promise<void> {
-  console.log("\nBring-your-own feed keys");
+  console.log("\nNo newspaper keys");
   await go(page, COMPANY);
-
-  const secret = `byo-key-${Date.now().toString(36)}`;
-  const leaked: string[] = [];
-  const ourOrigin = new URL(BASE!).origin;
-  page.on("request", (r) => {
-    const url = r.url();
-    const body = r.postData() ?? "";
-    if (url.startsWith(ourOrigin) && (url.includes(secret) || body.includes(secret))) leaked.push(url);
-    // The key is made up, so a provider that can be reached refuses it (NYT answers 401). That is
-    // the visitor's browser asking the publisher directly and being told no — the design working,
-    // not the app failing — and it was only invisible while the network blocked those hosts.
-    else if (!url.startsWith(ourOrigin) && (url.includes(secret) || Object.values(r.headers()).some((v) => v.includes(secret)))) {
-      deliberatelyFailed.add(url);
-    }
-  });
-
+  await page.evaluate(() => localStorage.setItem("news-charts:feed-keys:v1", JSON.stringify({ nyt: "left-from-before" })));
+  await go(page, COMPANY);
+  const left: string | null = await page.evaluate(() => localStorage.getItem("news-charts:feed-keys:v1"));
+  check("a newspaper key saved before batch 194 is deleted on the next page load", left === null, String(left));
   const gear = page.locator("button[aria-label*='ettings'], button:has-text('⚙')").first();
   await gear.click();
   await page.waitForTimeout(800);
-  const body = await visible(page);
-  check("the settings dialog offers feed keys", /News feed keys/.test(body));
-  // The copy has to say why this is the visitor's key rather than ours, because it looks
-  // like a chore and the reason is the entire point.
-  check("and says why they are the visitor's own", /licensee/i.test(body));
-  check("and that nothing fetched is kept", /never saved/i.test(body));
-
-  const field = page.locator("input[data-feed-key]").first();
-  if (!(await field.count())) {
-    check("a key field to type into", false, "not found");
-    return;
-  }
-  await field.fill(secret);
-  await page.locator("button", { hasText: /^Save keys$/ }).first().click();
-  await page.waitForTimeout(600);
-
-  const stored: string | null = await page.evaluate(() =>
-    localStorage.getItem("news-charts:feed-keys:v1")
-  );
-  check("the key is stored in the browser", stored?.includes(secret) === true, stored ? "present" : "absent");
-
-  // Reload with the key set: the timeline must render, and the key must not travel with it.
-  await go(page, COMPANY);
-  check("the timeline still renders with a key set", (await visible(page)).includes("Ford Motor Company"));
-  check("the key never reaches a News Charts origin", leaked.length === 0, leaked.join(", "));
-
-  // Forgetting it has to actually forget it.
-  await page.locator("button[aria-label*='ettings'], button:has-text('⚙')").first().click();
-  await page.waitForTimeout(800);
-  const forget = page.locator("button", { hasText: /^Forget keys$/ }).first();
-  if (await forget.count()) {
-    await forget.click();
-    await page.waitForTimeout(500);
-    const after: string | null = await page.evaluate(() =>
-      localStorage.getItem("news-charts:feed-keys:v1")
-    );
-    check("forgetting removes it", after === null, String(after));
-  } else {
-    check("a forget control appears once a key is stored", false, "not found");
-  }
+  check("the settings dialog offers no newspaper key", !/News feed keys|data-feed-key/.test(await visible(page)) && (await page.locator("input[data-feed-key]").count()) === 0);
+  await page.keyboard.press("Escape");
 }
 
 /**
@@ -1084,7 +1032,7 @@ async function readableToEveryone(page: Page): Promise<void> {
   await go(page, "/legal/privacy");
   const legalBody = await visible(page);
   check("the legal pages say they are drafts", (await page.locator("[data-legal-draft]").count()) === 1);
-  check("  …and the privacy page lists what the browser keeps", /news-charts:feed-keys:/.test(legalBody) && /until you close the tab/.test(legalBody));
+  check("  …and the privacy page lists what the browser keeps", !/news-charts:feed-keys:/.test(legalBody) && /news-charts:ai:/.test(legalBody) && /until you close the tab/.test(legalBody));
   const footerLinks = await page.locator('footer nav[aria-label="Legal"] a').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   check("  …linked from the footer", ["/legal/terms", "/legal/privacy", "/legal/disclaimer"].every((h) => footerLinks.includes(h)), footerLinks.join(" "));
 

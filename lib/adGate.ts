@@ -3,7 +3,7 @@
 /**
  * Whether this browser may load an ad network's script (NC-164).
  *
- * Visitors' own keys — an AI provider's, the NYT's, the Guardian's — live in localStorage on this
+ * A visitor's own AI provider key lives in localStorage on this
  * origin, and an ad script loaded on the same origin can read localStorage like any other script.
  * The settings copy promising that a key "never reaches a News Charts server" says nothing about a
  * third party running on our pages. The owner's call (2026-10-19): **a browser that holds a key
@@ -12,14 +12,18 @@
  *
  * Two more cases close the gaps around that rule:
  *  - a key typed into a page where an ad script is already running could be read as it is typed,
- *    so the key forms are replaced by a "reload without ads" button there (`adsLoadedHere`);
+ *    so the key form is replaced by a "reload without ads" button there (`adsLoadedHere`);
  *  - that reload turns ads off for the rest of the tab's session (`turnAdsOffAndReload`), so the
  *    page the key is typed into never had one.
  *
  * Every ad loader goes through `mayLoadAds`; `components/AdScript.tsx` is the only one.
  */
 
-/** Where the key-holding features keep their keys: lib/ai/client.ts and lib/feedKeys.ts. */
+/**
+ * Where keys are kept: the AI panel's (lib/ai/client.ts), and the NYT and Guardian keys a visitor
+ * could save until batch 194. That feature is gone and the layout's first script deletes its entry
+ * before any ad can load; it still counts here, in case that deletion ever failed.
+ */
 export const KEY_STORAGE = { ai: "news-charts:ai:v1", feeds: "news-charts:feed-keys:v1" } as const;
 /** Set for the tab's session by `turnAdsOffAndReload`. */
 export const ADS_OFF_FLAG = "news-charts:ads-off";

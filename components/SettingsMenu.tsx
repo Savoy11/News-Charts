@@ -4,11 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import AiSettingsForm from "./AiSettingsForm";
 import PrefsSettings from "./PrefsSettings";
-import FeedKeysForm from "./FeedKeysForm";
 import AdFreeKeyEntry from "./AdFreeKeyEntry";
 import { useHydrated } from "@/lib/useHydrated";
 import { loadPrefs, PREFS_EVENT, type Prefs, DEFAULT_PREFS } from "@/lib/prefs";
-import { visitorKeysPausedHere } from "@/lib/feedKeys";
 import {
   CONFIG_EVENT,
   OPEN_SETTINGS_EVENT,
@@ -162,21 +160,6 @@ export default function SettingsMenu() {
               <AdFreeKeyEntry>
                 <AiSettingsForm config={config} onSaved={setConfig} />
               </AdFreeKeyEntry>
-
-              {/* hidden on a public build until the two publishers' terms are read (lib/visitorKeysGate.ts) */}
-              {!visitorKeysPausedHere() && (
-              <div className="border-t border-slate-800 pt-5">
-                <h3 className="text-sm font-bold text-slate-200">News feed keys</h3>
-                <p className="pb-2 pt-1 text-xs leading-relaxed text-slate-500">
-                  Optional. The New York Times and Guardian archives are free to read with your own
-                  API key, and their terms make the key holder the licensee — so these are yours,
-                  not ours. Without them the timeline still works; it just reaches less far back.
-                </p>
-                <AdFreeKeyEntry>
-                  <FeedKeysForm />
-                </AdFreeKeyEntry>
-              </div>
-              )}
 
               <div className="border-t border-slate-800 pt-5">
                 <PrefsSettings prefs={prefs} onChange={setPrefs} />

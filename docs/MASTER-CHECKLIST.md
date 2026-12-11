@@ -988,6 +988,56 @@ checks.
 - [x] The footer's source line now says the Federal Register supplies federal rules and notices,
       not only sector rules (batch 14 made company pages carry them).
 
+## NC ledger — batch 195: LF line endings on every checkout (2026-12-09)
+
+The owner's call ("Yes"), on batch 194's finding.
+
+- [x] **`.gitattributes`: `* text=auto eol=lf`**, with the committed binary kinds (`.gz`, `.zip`, `.xlsx`, fonts, images,
+      PDFs) marked binary. Every file was already stored with LF (`git add --renormalize .` changed none); only a
+      Windows checkout under Git for Windows' `core.autocrlf=true` wrote CRLF, and 15 checks that match source text
+      with `\n` failed on it: check:wiring 11, check:sec-forms 2, check:currents 1, check:commercial-mode 1.
+- [x] **Checked on the owner's machine:** the working tree checked out again under the new attributes holds no CRLF
+      file, and the full `npm run check` passes there with no other change.
+- **No ledger item:** the finding was this session's, filed in batch 194's entry.
+
+## NC ledger — batch 194: the unread terms read, the visitor-key feature removed, a review every six months (2026-12-09)
+
+The first session run on the owner's own machine. The terms pages the build container could not open on 2026-11-25 were
+fetched from there, or read in the owner's Chrome where a page renders only with JavaScript, and the owner made four calls
+that day, as quoted. The record, with each quoted sentence, is `docs/decisions/2026-11-25-source-licences.md`.
+
+- [x] **The reading.** The NYT's API terms: no "commercial purpose", "a single API key per application or service", no
+      sharing "access codes". The Guardian Open Platform's: a key for each of "Your Websites", none used with a website it
+      is not registered to, content kept 24 hours at most, no "text and data aggregation, analysis or mining" for
+      "patterns, trends or correlations". The Internet Archive's (31 Dec 2014): access "granted for scholarship and
+      research purposes only". mempool.space's (10 July 2024, read from its source repository), Blockstream's (Version
+      1.0) and Blockscout's (6 December 2024): nothing that restricts this use. Snapshot: no terms published anywhere.
+- [x] **"Remove it" (the visitor's own NYT and Guardian keys, NC-136).** Both terms tie a key to its holder's own site,
+      so a visitor's key inside this one is outside either. Gone: `lib/feedKeys.ts`, `lib/feeds/browser.ts`,
+      `lib/useVisitorFeeds.ts`, `lib/visitorKeysGate.ts`, `components/FeedKeysForm.tsx`, the settings panel's section,
+      `check:feed-keys`, and the terms page's sentence. The layout's first script, which runs while the page parses and
+      before any ad loader, deletes a key a browser saved before (`news-charts:feed-keys:v1`), and the ad gate still
+      counts one in case that ever failed. The privacy page no longer lists the key; `RETIRED_STORAGE` in `lib/legal.ts`
+      names it so check:legal can hold that nothing writes it again. NC-044's live test is moot and closed.
+- [x] **"Keep it on" (the Internet Archive).** Its clause is read as about the collections, not an item's title, date and
+      link; the lawyer's question 7 asks it (NC-023). `reviewedOn` 2026-12-09, the sentence in its `SOURCES` comment.
+- [x] **"Keep it cleared" (Snapshot).** No terms; its docs invite other apps to query the hub, 100 requests a minute.
+- [x] **The explorers cleared on their terms.** `onchain`'s comment quotes all three. Blockscout's docs deprecate the
+      per-instance API both ETH reads use, for a multichain one; both endpoints answered on 2026-12-09. Filed in the
+      decisions file's "What is still to do".
+- [x] **"Every six months" (NC-024, NC-025).** The first full review by 2027-05-25, and sooner when a source is added or
+      changes plan, when the site earns or launches, or when a provider changes its terms or writes. check:commercial-mode
+      lists each cleared source read over 180 days ago.
+- [x] **NC-053 parked.** The Etherscan feeds it would run live are off by the owner's call of 2026-11-25.
+- [x] **Checks:** check:commercial-mode gains a section for the reading (six checks; the visitor-key pair is gone),
+      check:legal two, check:abuse one, and check:ui's feed-key section now plants a saved key and finds it deleted.
+- **Found on the owner's machine, not this batch's:** a Windows checkout (`core.autocrlf=true`, Git for Windows'
+      default) fails 11 checks of check:wiring, one of check:currents and one of check:commercial-mode on unchanged
+      code: they match source text with `\n`, and the files arrive with `\r\n`. The same code checked out with LF
+      passes all three. Not fixed here; a `.gitattributes` of `* text=auto eol=lf` would end it.
+- **Counted:** the ledger has 17 open, 124 closed, 15 parked and 14 blocked.
+- **Requests:** the seven terms pages and their sources, read once each, and one request to each Blockscout endpoint.
+
 ## NC ledger — batch 193: the two follow-up calls filed, and Wikipedia's dated entries counted (2026-11-28)
 
 The owner's answers of 2026-11-28 on `docs/proposals/2026-11-28-news-archive-and-web-search.md`, as quoted. The news
@@ -13848,16 +13898,17 @@ allowed to use it commercially.** The source registry (`lib/ingest/store.ts` `SO
       October 2026) license the free plan "for Personal & Research use only" and count advertising
       as commercial use. ✅ **Decided 2026-11-25 (owner): off** — the two keyed feeds are not
       started (`WITHHELD_ONCHAIN_FEEDS`); no `ETHERSCAN_API_KEY` in production. Batch 186.
-- [ ] **The visitor's own NYT and Guardian keys** — whether either publisher's developer terms let
-      a personal key be used inside another party's ad-supported site is unread: both terms pages
-      refused to be fetched on 2026-11-25. ✅ **Decided that day (owner): "Pause visitor keys"** —
-      hidden on a public build (`lib/visitorKeysGate.ts`). Open until the owner or a lawyer reads
-      https://developer.nytimes.com/terms and the Guardian Open Platform's terms; then set
-      `VISITOR_KEYS_TERMS_READ`. NC-136.
-- [ ] **Terms that could not be read on 2026-11-25** — the Internet Archive's (the page's text did
-      not come through), Snapshot's (an app shell), mempool.space's, Blockscout's and
-      Blockstream's (no API terms found), and the Chronicling America API page (403). Each is
-      still flagged `commercialOk: true` on the July reading; unread, not cleared. NC-063, NC-126.
+- [x] **The visitor's own NYT and Guardian keys** — read 2026-12-09 from the owner's machine: the
+      NYT allows one key per application and no commercial purpose, and the Guardian registers a key
+      to the holder's own website and bars mining its content for patterns. ✅ **Decided that day
+      (owner): "Remove it"** — the feature is gone and a stored key is deleted on the next page load
+      (batch 194). NC-136.
+- [x] **Terms that could not be read on 2026-11-25** — read 2026-12-09 from the owner's machine
+      (batch 194): mempool.space's, Blockstream's and Blockscout's restrict nothing this site does;
+      Snapshot publishes none, kept cleared by the owner's call; the Internet Archive grants access
+      "for scholarship and research purposes only", kept on by the owner's call ("Keep it on") with
+      the question for the lawyer (NC-023's question 7). The Chronicling America API page (403)
+      stays as read on 2026-11-25: loc.gov/legal is the Library's terms. NC-063, NC-126.
 - [x] Keyless public-domain / open sources — SEC EDGAR, Federal Register, Chronicling America,
       Wikipedia (CC BY-SA), GDELT — nothing to license. (Read again 2026-11-25: GDELT's terms
       allow "any academic, commercial, or governmental use" with "a citation to the GDELT Project
@@ -13915,9 +13966,10 @@ terms, nothing breaks: every adapter keeps fetching happily while the site quiet
 non-compliant. The `commercialOk` flags in `SOURCES` are a practical reading of published terms
 **on the day they were written** (2026-07), and they rot from that moment.
 
-- [ ] **Set a review cadence** — quarterly is a reasonable default once live; monthly while
-      terms are actively changing under a new provider.
-- [ ] **Re-check on every trigger, not just on the calendar:**
+- [x] **Set a review cadence** — ✅ **decided 2026-12-09 (owner): every six months**, the first by
+      2027-05-25; check:commercial-mode lists each cleared source read over 180 days ago. Recorded
+      in `docs/decisions/2026-11-25-source-licences.md` ("Review rhythm"). NC-024.
+- [x] **Re-check on every trigger, not just on the calendar** (the same record lists them, NC-025):
       - a new feed is added (it must be added to the gate list above, with its own flag)
       - ads, affiliate links or any paid tier goes live — i.e. the site becomes commercial
       - beta → public launch, or a jurisdiction is opened up

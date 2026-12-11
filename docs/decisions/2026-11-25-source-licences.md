@@ -11,6 +11,9 @@ How each page was read is stated, because it bounds how far the reading can be t
 - **Reader**: a fetch tool read the page and reported the quotes; the page could not be opened
   directly from the build container.
 - **Unread**: no terms text could be obtained. Unread is not cleared.
+- **Browser** (2026-12-09): read on the owner's machine, either fetched directly from there or opened
+  in the owner's Chrome where the page renders only with JavaScript. The quotes are from the page's
+  own text.
 
 ## What the terms say
 
@@ -23,10 +26,13 @@ How each page was read is stated, because it bounds how far the reading can be t
 | GDELT | gdeltproject.org/about.html, Terms of Use (undated) | Reader | Its datasets are "available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind without fee"; "any use or redistribution of the data must include a citation to the GDELT Project and a link to this website". Silent on who owns an indexed headline. | Yes, with the citation and link |
 | Wikipedia | Wikimedia Terms of Use, in effect 7 June 2023 | Reader (part verbatim, part summarised) | Content is under free licences that allow reuse, commercial included, with attribution (a link to the article suffices) and share-alike for adapted text; automated use must follow the User-Agent policy and not burden the API. | Yes |
 | Library of Congress (Chronicling America) | loc.gov/legal, 17 December 2020 | Reader | "we generally do not own the rights to materials in our collections. You should determine for yourself whether or not an item is protected by copyright or in the public domain". Guideline: "no more than 10 requests per minute". The API's own page answered 403. | Yes, as used (a snippet and a link) |
-| Snapshot | docs.snapshot.box | Reader | 100 requests a minute without a key. No terms or licence text found; the terms page is an app shell. | Unread |
-| Internet Archive | archive.org/about/terms.php | Unread | Only the page title came through. | Unread |
-| mempool.space, Blockscout, Blockstream | their sites | Unread | No API terms found on the pages reached. | Unread |
-| The Guardian, The New York Times | their developer terms | Unread | Both sites refused the fetch. | Unread (both are already off the ingest path as non-commercial) |
+| Snapshot | snapshot.box and docs.snapshot.box, looked for 2026-12-09 | Browser | No terms published: none linked from the app, none in the docs. The docs invite other apps to query the hub's GraphQL API, "a limit of 100 requests per minute" without a key. | Yes: a vote's result is a fact, and nothing restricts the documented API (the owner's call, 2026-12-09) |
+| Internet Archive | archive.org/about/terms, "31 Dec 2014" (read 2026-12-09) | Browser | "Access to the Archive's Collections is provided at no cost to you and is granted for scholarship and research purposes only." Material removed at an author's request may go without notice. | Unclear. Kept on by the owner's call of 2026-12-09, an item's title, date and link read as outside that clause; the lawyer's question 7 |
+| mempool.space | Terms of Service, "Updated: July 10, 2024" (read 2026-12-09 from its source repository, `frontend/src/app/components/terms-of-service`, as the page renders only in a browser) | Browser | Warranty and liability clauses, "NO ADVERTISING" about its own pages, and no licence or reuse clause for the API. | Yes: nothing restricts it |
+| Blockstream (Esplora, blockstream.info) | blockstream.com/terms, Terms of Use "Version 1.0" (read 2026-12-09); blockstream.info publishes none | Browser | The site's terms: use for no purpose "prohibited by the Agreement or by applicable law"; nothing on the Esplora API or on reuse. | Yes: nothing restricts it |
+| Blockscout (eth.blockscout.com) | Terms & Conditions, "Last Updated: December 6, 2024", Version 1.1 (read 2026-12-09) | Browser | A licence "to access and use the Products for their intended purposes"; the prohibited uses are disrupting the service, illegal use, and "copying, reproducing, or cloning any Product as a whole". No commercial restriction. Its docs: the per-instance API "WILL BE DEPRECATED JULY 1" for a multichain API, "5 rps included in the free plan"; both endpoints used still answered 2026-12-09. | Yes |
+| The New York Times (API) | developer.nytimes.com/terms (read 2026-12-09) | Browser | "YOU SHALL NOT … use the NYT APIs for any commercial purpose"; "You may only create a single API key per application or service and such API key must accompany all web services requests coming from that application"; no sharing "access codes thereto" or deriving income "without NYT's prior, express, written permission". | No, by any key, the visitor's included |
+| The Guardian (Open Platform) | theguardian.com/open-platform/terms-and-conditions (read 2026-12-09) | Direct | A key for each of "Your Websites"; "You may not use the OP Content in conjunction with any website to which an API key has not been registered"; content kept 24 hours at most; end users' use "strictly for their personal and non-commercial use"; no use "for any text and data aggregation, analysis or mining purposes (including to generate any patterns, trends or correlations)". Third-party advertising is allowed on the key holder's own site. | No, by any key, the visitor's included |
 | Currents (read 2026-11-26) | its pricing and documentation pages ("Last updated: 27 October 2026") and its Terms of Service ("Last updated: December 27, 2025") | Direct | Pricing: "Commercial use: every self-service plan, including Free, allows commercial use with attribution and a link to the original article. AI summaries or republication of article text need separate terms." Terms, "Data license": "Unless applicable by law or expressly permitted by the owner of the data, you may not … Create permanent copies of, scrape, build databases of such data". "Use license": the data may be downloaded "for as long as your use case requires", and not mirrored "'as-is' with no-value-added". "Service Attribution": "display an attribution to Currents News API Service beside the display of data", preferably the link "Powered by Currents News API". Free plan: 250 requests a day, 20 results a request, 30 days of history, a 7-day span a search. | Not settled: the two pages pull apart on a stored headline. Held until Currents answers in writing |
 
 ## The owner's calls (2026-11-25)
@@ -71,18 +77,44 @@ Asked in one dialog on the proposal of that day
      the reply. What is built keeps a headline, its day and its link only. The owner sends the email
      in `docs/OWNER-ACTIONS.md` §3.
 
+## The owner's calls (2026-12-09)
+
+The pages the build container could not open were read from the owner's machine that day (batch
+194, the table above). Asked in one dialog, answered as quoted:
+
+1. **The visitor's own NYT and Guardian keys:** "Remove it (Recommended)". Both terms tie a key to its
+   holder's own application or website, so a visitor's key used inside this site is outside either.
+   The feature is gone (`lib/feedKeys.ts`, `lib/feeds/browser.ts`, `lib/useVisitorFeeds.ts`,
+   `lib/visitorKeysGate.ts`, the settings form), a key a browser saved before is deleted by the
+   layout's first script, and the terms page no longer offers it (NC-136; NC-044's live test is moot).
+2. **The Internet Archive:** "Keep it on". The "scholarship and research purposes only" clause is
+   read as about the collections themselves, not an item's title, date and link with a link out; the
+   question is added for the lawyer (7, below).
+3. **Snapshot:** "Keep it cleared (Recommended)". It publishes no terms; its docs invite the use.
+
+mempool.space, Blockstream and Blockscout needed no call: their terms restrict nothing this site does.
+
+## Review rhythm (decided 2026-12-09)
+
+The owner's call (NC-024, NC-025): every source's terms are read again **every six months**, and
+sooner on any of these triggers:
+
+- a source is added, or a source's plan or key changes;
+- the site starts to earn (ads, affiliate links, listing fees or a paid tier) or launches publicly;
+- a provider announces new terms, a deprecation or a price change, or writes to the owner.
+
+`npm run check:commercial-mode` lists every cleared source whose `reviewedOn` is over 180 days old;
+a review re-reads each page, updates its `SOURCES` comment, `reviewedOn` and this file's table, and
+files an owner's call where a reading changes. The first full review is due by 2027-05-25, six
+months after the reading of 2026-11-25.
+
 ## What is still to do
 
-- **Read by a person, in a browser:** https://developer.nytimes.com/terms and the Guardian Open
-  Platform's terms, for one question: may a key holder use a personal, non-commercial key inside
-  another party's ad-supported site? Then set `VISITOR_KEYS_TERMS_READ` in
-  `lib/visitorKeysGate.ts`, or remove the feature.
-- **Read or ask:** the Internet Archive's terms, and Snapshot's, mempool.space's, Blockscout's and
-  Blockstream's API terms. Each is still flagged cleared on the July reading.
 - **Send:** the email to Tiingo and the email to Currents (`docs/OWNER-ACTIONS.md` §3). Each reply is
   the licence record for its source: file it here, dated.
-- **Review rhythm (NC-024, NC-025), not yet decided:** the checklist suggests quarterly once live.
-  `npm run check:commercial-mode` already lists any cleared source last read over 180 days ago.
+- **Blockscout's API move:** its docs deprecate the per-instance API the ETH milestone dates and the
+  exploit check read (`lib/onchain/ethereum.ts`, `lib/onchain/verify.ts`); move to its multichain
+  API when the old one stops answering.
 
 ## For the lawyer (NC-023)
 
@@ -95,8 +127,14 @@ Asked in one dialog on the proposal of that day
    (the owner's ruling of 2026-11-12; 37 of the 46 cleared sources are a US government body's own work)?
 4. Do the Library of Congress's "determine for yourself" terms need more than a snippet-and-link use
    for newspaper pages after 1930?
-5. Is a visitor's own key, used from their browser on our pages, the visitor's use or ours?
+5. ~~Is a visitor's own key, used from their browser on our pages, the visitor's use or ours?~~
+   Moot since 2026-12-09: both publishers' terms tie a key to its holder's own site, and the feature
+   was removed.
 6. Currents' terms bar building "databases of such data" "unless applicable by law or expressly
    permitted by the owner of the data". Is a stored headline, date and link, which copyright does
    not protect as a title or a fact, within "applicable by law", or does the clause bind as contract
    whatever copyright says?
+7. The Internet Archive's terms grant access "for scholarship and research purposes only". Does that
+   reach an ad-supported site that shows an item's title, date and a link to archive.org, found
+   through its search API, or only use of the collections' content? (Kept on meanwhile, by the
+   owner's call of 2026-12-09.)

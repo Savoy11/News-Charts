@@ -12,7 +12,7 @@
  * privacy page does not list.
  */
 export const LEGAL_DRAFT = true;
-export const LEGAL_UPDATED = "2026-10-20";
+export const LEGAL_UPDATED = "2026-12-09";
 
 export const OPERATOR = "[operator name]";
 export const CONTACT = "[contact email]";
@@ -26,10 +26,16 @@ export interface StoredItem {
   where: "localStorage" | "sessionStorage";
 }
 
+/**
+ * Keys this site no longer writes, named in code only to delete them from a browser that holds one:
+ * the NYT and Guardian keys of the feature removed in batch 194 (the layout's first script). Not on
+ * the privacy page, since nothing is kept under them; check:legal holds that nothing writes them.
+ */
+export const RETIRED_STORAGE: readonly string[] = ["news-charts:feed-keys:"];
+
 /** Everything this site keeps in a visitor's browser. Nothing here is sent to a News Charts server. */
 export const BROWSER_STORAGE: StoredItem[] = [
   { prefix: "news-charts:ai:", what: "your AI provider, model and API key, if you connect one", where: "localStorage" },
-  { prefix: "news-charts:feed-keys:", what: "your New York Times or Guardian API key, if you add one", where: "localStorage" },
   { prefix: "news-charts:prefs:", what: "your display and signal settings, and any extra Federal Register search terms", where: "localStorage" },
   { prefix: "news-charts:following:", what: "the securities and topics you follow", where: "localStorage" },
   { prefix: "news-charts:notes:", what: "private notes you add to a timeline", where: "localStorage" },

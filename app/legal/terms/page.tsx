@@ -69,9 +69,8 @@ export default function TermsPage() {
 
       <h2>Your own keys</h2>
       <p>
-        If you connect your own AI model or a New York Times or Guardian key, you use that service
-        under your own agreement with it, and you are responsible for following its terms. Articles
-        fetched with your key are shown to you and not stored by us. See{" "}
+        If you connect your own AI model, you use that service under your own agreement with it, and
+        you are responsible for following its terms. See{" "}
         <Link href="/legal/privacy">Privacy</Link>.
       </p>
 
